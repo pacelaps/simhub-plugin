@@ -1,4 +1,5 @@
-# Builds a release ZIP for drivers: the two plugin DLLs, the three overlays, the install guide and the licence.
+# Builds a release ZIP for drivers: the two plugin DLLs, the three overlays, the install guide, the property list and
+# the licence.
 #   powershell -File scripts/package.ps1
 # Needs SimHub installed (the plugin compiles against its DLLs) and the .NET SDK. Writes
 # artifacts/PaceLaps-SimHub-<version>.zip (the version is in Directory.Build.props) and prints its SHA-256.
@@ -35,11 +36,23 @@ $overlays = Get-ChildItem (Join-Path $root 'overlay/dist') -Filter '*.simhubdash
 if ($overlays.Count -ne 3) { throw "Expected 3 overlays in overlay/dist, found $($overlays.Count)." }
 $overlays | Copy-Item -Destination (Join-Path $stage 'Overlays')
 Copy-Item (Join-Path $root 'docs/install.md') (Join-Path $stage 'INSTALL.md')
+Copy-Item (Join-Path $root 'docs/properties.md') (Join-Path $stage 'properties.md')
 Copy-Item (Join-Path $root 'LICENSE') (Join-Path $stage 'LICENSE.txt')
 
 $zip = Join-Path $root "artifacts/$name.zip"
 if (Test-Path $zip) { Remove-Item -Force $zip }
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
+# Not Compress-Archive: Windows PowerShell 5.1's writes backslashes into entry names, which other unzip tools misread.
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$archive = [System.IO.Compression.ZipFile]::Open($zip, [System.IO.Compression.ZipArchiveMode]::Create)
+$base = (Resolve-Path $stage).Path.TrimEnd('\')
+try {
+    foreach ($file in Get-ChildItem $base -Recurse -File) {
+        $entry = $file.FullName.Substring($base.Length + 1).Replace('\', '/')
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, $entry, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+    }
+} finally {
+    $archive.Dispose()
+}
 $hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
 Write-Host "Wrote $zip"
 Write-Host "SHA-256 $hash"

@@ -4,11 +4,13 @@ For drivers. You need SimHub (tested with 9.13.3) and a league that uses PaceLap
 
 ## 1. Copy the plugin
 
-1. Unzip `PaceLaps-SimHub-<version>.zip`.
-2. Close SimHub.
-3. Copy `PaceLaps.SimHub.dll` and `PaceLaps.SimHub.Core.dll` into SimHub's folder, usually
+1. Right-click `PaceLaps-SimHub-<version>.zip`, choose **Properties**, tick **Unblock** and press **OK**. Windows
+   marks downloaded files, and SimHub may not load a marked plugin.
+2. Unzip it.
+3. Close SimHub.
+4. Copy `PaceLaps.SimHub.dll` and `PaceLaps.SimHub.Core.dll` into SimHub's folder, usually
    `C:\Program Files (x86)\SimHub`.
-4. Start SimHub. It asks about the new plugin: enable it. **PaceLaps** shows up in the left menu.
+5. Start SimHub. It asks about the new plugin: enable it. **PaceLaps** shows up in the left menu.
 
 ## 2. Connect it to your car
 
@@ -36,4 +38,4 @@ Building your own overlay or LED effect: the properties are under `PaceLapsPlugi
 | "PaceLaps offline" on the overlay | The connection dropped and calls may be missing. The plugin reconnects by itself. |
 | Status `signed_out` | The overlay URL was renewed or turned off. Copy a new one from the driver page. |
 | No sound | Check the volume on the PaceLaps page and Windows' default output device. |
-| PaceLaps missing in the menu | Both DLLs must be in SimHub's folder. Restart SimHub. |
+| PaceLaps missing in the menu | Both DLLs must be in SimHub's folder, unblocked (step 1). Restart SimHub. |
