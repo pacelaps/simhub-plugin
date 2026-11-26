@@ -25,9 +25,14 @@ Exit: one beta driver uses it in a league race, and the VR question is answered.
 - [ ] Phone and tablet dashboards: do plugin properties reach them (low priority)
 
 ## Step 7: full plugin
-- [ ] All properties from the spec (safety car phase, pit status, sorting target, last personal message, audit view)
-- [ ] Distinct tone per state
-- [ ] Install guide for drivers
+- [ ] All properties from the spec (safety car phase, pit status, sorting target, last personal message, audit view):
+      all but the audit view are in (`Procedure.*`, `Race.OnPitRoad`, `Sorting.*`, `Personal.Text`); the audit view
+      stays on the driver page until a driver asks for it in the sim. League name and accent (`League.*`) since
+      2026-11-26.
+- [x] Distinct tone per state (one per kind of call: flag, safety car, penalty, wave around, info, system; as the
+      web views play them)
+- [x] Install guide for drivers (2026-11-26, `docs/install.md`; where drivers download the files waits for the first
+      release)
 
 ## Always
 - [ ] Keep a compatibility list of the SimHub versions the plugin was tested on (README; so far 9.13.3).
