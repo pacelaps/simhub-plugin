@@ -225,6 +225,7 @@ namespace PaceLaps.Plugin.Core
                 next.SessionId = snapshot.SessionId;
                 next.SessionName = snapshot.SessionName;
                 next.Device = snapshot.Device;
+                next.League = snapshot.League;
                 next.Phase = snapshot.Phase;
                 next.Procedure = snapshot.Procedure;
                 next.Target = snapshot.Target;

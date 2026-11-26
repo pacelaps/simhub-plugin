@@ -126,6 +126,31 @@ namespace PaceLaps.Plugin.Core
         public IReadOnlyList<string> Live { get; }
     }
 
+    /// <summary>
+    /// The league's branding (state snapshot "league"): its name and accent colour with a readable text colour. The
+    /// accent never changes a call's colours. The logo stays on the web pages for now.
+    /// </summary>
+    public sealed class LeagueBranding
+    {
+        public LeagueBranding(string name, string? accent, string? accentText)
+        {
+            Name = name;
+            Accent = accent;
+            AccentText = accentText;
+        }
+
+        public string Name { get; }
+
+        /// <summary>#rrggbb, or null when the league chose none.</summary>
+        public string? Accent { get; }
+
+        /// <summary>#000000 or #ffffff, readable on the accent; null without one.</summary>
+        public string? AccentText { get; }
+
+        internal static LeagueBranding? From(JObject? o) =>
+            o?.Str("name") == null ? null : new LeagueBranding(o.Str("name")!, o.Str("accent"), o.Str("accentText"));
+    }
+
     public sealed class DeviceInfo
     {
         public DeviceInfo(int? league, string? car, int? classId, bool spectator)
@@ -166,6 +191,9 @@ namespace PaceLaps.Plugin.Core
         public DeviceInfo Device { get; private set; } = new DeviceInfo(null, null, null, false);
         public int OneOffSeconds { get; private set; } = 8;
 
+        /// <summary>The league's branding; null while the screen waits for a league, or from older servers.</summary>
+        public LeagueBranding? League { get; private set; }
+
         internal static StateSnapshot? From(JObject? o)
         {
             if (o == null || o.Str("cursor") == null || !Iso.TryToMs(o.Str("serverTime"), out var serverTime))
@@ -195,6 +223,7 @@ namespace PaceLaps.Plugin.Core
                 Device = new DeviceInfo(device?.Int("league"), car == null || car.Type == JTokenType.Null ? null : car.ToString(),
                     device?.Int("classId"), device?.Bool("spectator") ?? false),
                 OneOffSeconds = o.Int("oneOffSeconds") ?? 8,
+                League = LeagueBranding.From(o.Obj("league")),
             };
         }
 

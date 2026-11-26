@@ -16,6 +16,8 @@ without a race.
 | `Problem` | text | What is wrong, in a few words, or empty |
 | `Car` | text | Your car number |
 | `Session` | text | The session's name, empty when none is open |
+| `League.Name` | text | Your league's name, empty while the screen waits for a league |
+| `League.Color`, `League.TextColor` | text | The league's accent colour, `#RRGGBB`, and black or white text that reads on it; empty when the league chose none. Calls keep their own colours. |
 
 ## The call on screen
 

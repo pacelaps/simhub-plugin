@@ -76,6 +76,12 @@ namespace PaceLaps.Plugin.Core
         public string Car { get; private set; } = "";
         public string Session { get; private set; } = "";
 
+        /// <summary>The league's name and its accent colour with a readable text colour ("" when none).</summary>
+        public string LeagueName { get; private set; } = "";
+
+        public string LeagueColour { get; private set; } = "";
+        public string LeagueTextColour { get; private set; } = "";
+
         public bool CallActive { get; private set; }
         public string CallText { get; private set; } = "";
         public string CallDetail { get; private set; } = "";
@@ -167,6 +173,9 @@ namespace PaceLaps.Plugin.Core
                 Problem = s.Problem ?? "",
                 Car = s.Device.Car ?? "",
                 Session = s.SessionName ?? "",
+                LeagueName = s.League?.Name ?? "",
+                LeagueColour = s.League?.Accent ?? "",
+                LeagueTextColour = s.League?.Accent == null ? "" : s.League.AccentText ?? "",
                 Phase = s.Phase ?? "",
                 Procedure = s.Procedure ?? "",
                 ProcedureRunning = s.Procedure != null,
@@ -303,6 +312,9 @@ namespace PaceLaps.Plugin.Core
             ("Problem", v => v.Problem),
             ("Car", v => v.Car),
             ("Session", v => v.Session),
+            ("League.Name", v => v.LeagueName),
+            ("League.Color", v => v.LeagueColour),
+            ("League.TextColor", v => v.LeagueTextColour),
 
             ("Call.Active", v => v.CallActive),
             ("Call.Text", v => v.CallText),

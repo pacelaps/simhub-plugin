@@ -70,6 +70,9 @@ public sealed class ContractTests
         Assert.Equal([4098], snapshot.RecentMessages[0].Affects.Classes);
         Assert.Null(snapshot.Target);
         Assert.False(snapshot.HasRace);
+        Assert.Equal("Example GT Series", snapshot.League!.Name);
+        Assert.Equal("#1d4ed8", snapshot.League.Accent);
+        Assert.Equal("#ffffff", snapshot.League.AccentText);
     }
 
     [Fact]

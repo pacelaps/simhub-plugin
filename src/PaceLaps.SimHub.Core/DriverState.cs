@@ -36,6 +36,9 @@ namespace PaceLaps.Plugin.Core
         public string? SessionName { get; internal set; }
         public DeviceInfo Device { get; internal set; } = new DeviceInfo(null, null, null, false);
 
+        /// <summary>The league's name and accent; null without a league.</summary>
+        public LeagueBranding? League { get; internal set; }
+
         /// <summary>The running procedure's phase and name (null when none runs).</summary>
         public string? Phase { get; internal set; }
 

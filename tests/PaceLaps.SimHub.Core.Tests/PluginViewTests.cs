@@ -25,6 +25,24 @@ public sealed class PluginViewTests
         """)!;
 
     [Fact]
+    public void The_league_shows_its_name_and_accent()
+    {
+        var s = State();
+        s.League = new LeagueBranding("GT Series", "#1d4ed8", "#ffffff");
+        var v = PluginView.From(s, T);
+
+        Assert.Equal("GT Series", v.LeagueName);
+        Assert.Equal("#1d4ed8", v.LeagueColour);
+        Assert.Equal("#ffffff", v.LeagueTextColour);
+
+        s.League = new LeagueBranding("GT Series", null, null);
+        v = PluginView.From(s, T);
+        Assert.Equal("", v.LeagueColour);
+        Assert.Equal("", v.LeagueTextColour);
+        Assert.Equal("", PluginView.NotSetUp.LeagueName);
+    }
+
+    [Fact]
     public void Nothing_set_up_shows_nothing()
     {
         var v = PluginView.NotSetUp;
