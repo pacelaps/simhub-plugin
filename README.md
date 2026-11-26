@@ -8,6 +8,7 @@ and button box's LEDs, and as sounds. It only shows what race control sends to y
 Proof of concept. Built: the core library (connection, clock sync, show-at timing, reconnect and resync) with tests,
 and the SimHub plugin (properties, events, tones, the settings page). The overlay and the LED profile come next.
 What the plugin offers in SimHub: `docs/properties.md`.
+Installing it as a driver: `docs/install.md`.
 
 ## How it connects
 
