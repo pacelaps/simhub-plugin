@@ -4,10 +4,11 @@ For drivers. You need SimHub (tested with 9.13.3) and a league that uses PaceLap
 
 ## 1. Copy the plugin
 
-1. Close SimHub.
-2. Copy `PaceLaps.SimHub.dll` and `PaceLaps.SimHub.Core.dll` into SimHub's folder, usually
+1. Unzip `PaceLaps-SimHub-<version>.zip`.
+2. Close SimHub.
+3. Copy `PaceLaps.SimHub.dll` and `PaceLaps.SimHub.Core.dll` into SimHub's folder, usually
    `C:\Program Files (x86)\SimHub`.
-3. Start SimHub. It asks about the new plugin: enable it. **PaceLaps** shows up in the left menu.
+4. Start SimHub. It asks about the new plugin: enable it. **PaceLaps** shows up in the left menu.
 
 ## 2. Connect it to your car
 
@@ -20,7 +21,8 @@ disconnect it; paste a new URL to connect again.
 
 ## 3. Show the calls
 
-1. In SimHub's Dash Studio, import one of the overlays: **PaceLaps Card** (the default), **Solid** or **Strip**.
+1. In SimHub's Dash Studio, import one of the overlays from the ZIP's `Overlays` folder: **PaceLaps Card** (the
+   default), **Solid** or **Strip**.
 2. Turn the overlay on over iRacing.
 3. On the PaceLaps page, press **Safety car** or **My penalty** to see a test call for 8 seconds, and **Test sound**
    to check the volume.

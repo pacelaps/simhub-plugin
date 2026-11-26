@@ -57,6 +57,16 @@ dotnet run --project tools/PaceLaps.Overlays
 Import a `.simhubdash` in SimHub's Dash Studio. They bundle Inter (`overlay/fonts`, SIL Open Font License). The
 build refuses a formula that reads a property the plugin doesn't have.
 
+### Release ZIP
+
+```
+powershell -File scripts/package.ps1
+```
+
+runs the tests, builds the plugin and the overlays, and writes `artifacts/PaceLaps-SimHub-<version>.zip` (the two DLLs,
+`Overlays/`, `INSTALL.md` from `docs/install.md`, the licence) with its SHA-256. The version is in
+`Directory.Build.props`.
+
 The message formats are in `contracts/`, a copy of the web service's. `scripts/sync-contracts.ps1` refreshes it from a
 web service checkout next to this one; a test fails while the copy is out of date.
 
