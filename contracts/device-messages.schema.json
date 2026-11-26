@@ -170,7 +170,26 @@
               "$ref": "#/$defs/raceState"
             }
           ]
-        }
+        },
+      "league": {
+        "description": "Optional (spec-feedback 60): the league's branding for the device's pages. The logo is a WebP image's address (it changes when the logo does) with its size in pixels; the accent colour with black or white text that reads on it; logoOnOverlays: the league shows its logo next to the calls in overlays. Null while the screen waits for a league. Accent and logo never change a call's colours. A settings.changed on the league's devices channel means: ask for the state again.",
+        "oneOf": [
+          { "type": "null" },
+          {
+            "type": "object",
+            "required": ["name", "logo", "accent", "logoOnOverlays"],
+            "properties": {
+              "name": { "type": "string" },
+              "logo": { "type": ["string", "null"], "format": "uri" },
+              "logoWidth": { "type": ["integer", "null"], "minimum": 1 },
+              "logoHeight": { "type": ["integer", "null"], "minimum": 1 },
+              "accent": { "type": ["string", "null"], "pattern": "^#[0-9a-f]{6}$" },
+              "accentText": { "type": ["string", "null"], "enum": ["#000000", "#ffffff", null] },
+              "logoOnOverlays": { "type": "boolean" }
+            }
+          }
+        ]
+      }
       }
     },
     "shownReport": {
