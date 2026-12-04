@@ -29,6 +29,9 @@ disconnect it; paste a new URL to connect again.
 3. On the PaceLaps page, press **Safety car** or **My penalty** to see a test call for 8 seconds, and **Test sound**
    to check the volume.
 
+After an update, import the overlays again: Dash Studio keeps its own copy. **League branding** on the PaceLaps page
+shows your league's name and colour in the Card overlay; turn it off for PaceLaps' own look.
+
 Building your own overlay or LED effect: the properties are under `PaceLapsPlugin` (`properties.md`).
 
 ## If something is wrong
