@@ -76,7 +76,7 @@ namespace PaceLaps.Plugin
         internal void ShowPreview(string kind)
         {
             var now = Host.ServerNowMs;
-            var preview = DriverState.Preview(kind, Host.State.Device.Car, now);
+            var preview = DriverState.Preview(kind, Host.State.Device.Car, now, Host.State.League);
             lock (_gate)
             {
                 _preview = preview;
@@ -106,7 +106,7 @@ namespace PaceLaps.Plugin
                 var state = _preview != null && now < _previewUntil ? _preview : Host.State;
                 if (!ReferenceEquals(state, _viewState) || now - _viewAt >= ViewMaxAgeMs)
                 {
-                    _view = PluginView.From(state, now);
+                    _view = PluginView.From(state, now, Settings.LeagueBranding);
                     _viewState = state;
                     _viewAt = now;
                 }

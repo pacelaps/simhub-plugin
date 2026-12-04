@@ -73,7 +73,7 @@ namespace PaceLaps.Plugin.Core
         /// A connected state showing one test call of <paramref name="kind"/> since <paramref name="serverNowMs"/>, for
         /// designing overlays and LEDs without a session. Never sent anywhere, never reported as shown.
         /// </summary>
-        public static DriverState Preview(string kind, string? car, long serverNowMs)
+        public static DriverState Preview(string kind, string? car, long serverNowMs, LeagueBranding? league = null)
         {
             var mine = car ?? "0";
             var (text, sticky, about) = kind switch
@@ -115,6 +115,7 @@ namespace PaceLaps.Plugin.Core
             {
                 Status = ConnectionStatus.Connected,
                 Device = new DeviceInfo(null, mine, null, false),
+                League = league,
                 Display = CallDisplay.Empty.Show(message, serverNowMs, 8),
             };
         }

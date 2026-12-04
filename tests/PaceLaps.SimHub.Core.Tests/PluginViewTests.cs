@@ -43,6 +43,28 @@ public sealed class PluginViewTests
     }
 
     [Fact]
+    public void The_driver_can_turn_the_league_branding_off()
+    {
+        var s = State();
+        s.League = new LeagueBranding("GT Series", "#1d4ed8", "#ffffff");
+        var v = PluginView.From(s, T, branding: false);
+
+        Assert.Equal("", v.LeagueName);
+        Assert.Equal("", v.LeagueColour);
+        Assert.Equal("", v.LeagueTextColour);
+    }
+
+    [Fact]
+    public void A_test_call_keeps_the_league_so_its_look_can_be_checked()
+    {
+        var league = new LeagueBranding("GT Series", "#1d4ed8", "#ffffff");
+        var v = PluginView.From(DriverState.Preview("safety_car", "12", T, league), T);
+
+        Assert.Equal("GT Series", v.LeagueName);
+        Assert.Equal("#1d4ed8", v.LeagueColour);
+    }
+
+    [Fact]
     public void Nothing_set_up_shows_nothing()
     {
         var v = PluginView.NotSetUp;

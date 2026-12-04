@@ -31,6 +31,14 @@
                 </StackPanel>
             </styles:SHSection>
 
+            <styles:SHSection Title="LEAGUE BRANDING" ShowSeparator="True">
+                <StackPanel>
+                    <styles:SHToggleCheckbox Loaded="BrandingBox_Loaded" Checked="Branding_Changed" Unchecked="Branding_Changed">Show my league's name and colour</styles:SHToggleCheckbox>
+                    <TextBlock Opacity="0.8" TextWrapping="Wrap" Margin="0,4,0,0"
+                               Text="In the Card overlay's header and in the League properties. Calls keep their own colours." />
+                </StackPanel>
+            </styles:SHSection>
+
             <styles:SHSection Title="DESIGN YOUR OVERLAY" ShowSeparator="True">
                 <StackPanel>
                     <TextBlock Opacity="0.8" TextWrapping="Wrap" Margin="0,0,0,6"

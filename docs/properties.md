@@ -19,6 +19,8 @@ without a race.
 | `League.Name` | text | Your league's name, empty while the screen waits for a league |
 | `League.Color`, `League.TextColor` | text | The league's accent colour, `#RRGGBB`, and black or white text that reads on it; empty when the league chose none. Calls keep their own colours. |
 
+The three `League` properties stay empty while **League branding** is off on the plugin's page.
+
 ## The call on screen
 
 A one-off call (a blue flag, an info) shows over a lasting state (a safety car, your penalty) for its 8 seconds.

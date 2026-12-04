@@ -66,6 +66,24 @@ namespace PaceLaps.Plugin
             _loading = false;
         }
 
+        private void BrandingBox_Loaded(object sender, RoutedEventArgs e)
+        {
+            _loading = true;
+            ((ToggleButton)sender).IsChecked = _plugin.Settings.LeagueBranding;
+            _loading = false;
+        }
+
+        private void Branding_Changed(object sender, RoutedEventArgs e)
+        {
+            if (_loading)
+            {
+                return;
+            }
+
+            _plugin.Settings.LeagueBranding = ((ToggleButton)sender).IsChecked == true;
+            _plugin.Save();
+        }
+
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
             var url = UrlBox.Password;

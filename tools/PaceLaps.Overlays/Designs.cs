@@ -39,7 +39,7 @@ internal static class Designs
 
     public static IReadOnlyList<Dash> All() => [Card(), Solid(), Strip()];
 
-    /// <summary>A, the default: dark glass, a colour bar, a small race control header.</summary>
+    /// <summary>A, the default: dark glass, a colour bar, a small header (the league's, or race control's).</summary>
     public static Dash Card()
     {
         var d = new Dash("PaceLaps Card",
@@ -47,9 +47,12 @@ internal static class Designs
 
         d.Add(new Rect("Card", 0, 0, 460, 116) { Background = Glass, BorderColor = Hairline, BorderWidth = 1, Radius = 10 })
             .Bind("Visible", Js.MainVisible);
-        d.Add(new Rect("Mark", 18, 12, 9, 9) { Background = Brand, SkewX = -20 }).Bind("Visible", Js.MainVisible);
+        // The league's name and accent colour while the driver shows its branding (the League properties are empty
+        // otherwise): PaceLaps' blue mark and "RACE CONTROL".
+        d.Add(new Rect("Mark", 18, 12, 9, 9) { Background = Brand, SkewX = -20 })
+            .Bind("Visible", Js.MainVisible).Bind("BackgroundColor", "return p('League.Color') || '" + Brand + "';");
         d.Add(new Label("Header", 34, 6, 220, 22) { Size = 11, Color = Subtle })
-            .Bind("Visible", Js.MainVisible).Bind("Text", "return 'RACE CONTROL';");
+            .Bind("Visible", Js.MainVisible).Bind("Text", "return short(upper(p('League.Name')), 32) || 'RACE CONTROL';");
         d.Add(new Label("Lap", 256, 6, 188, 22) { Size = 11, Color = Faint, Align = 2 })
             .Bind("Visible", Js.MainVisible).Bind("Text", "return lap();");
         d.Add(new Rect("Bar", 16, 34, 6, 70) { Radius = 3 })

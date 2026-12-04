@@ -163,8 +163,11 @@ namespace PaceLaps.Plugin.Core
         public double ClockOffsetMs { get; private set; }
         public double ClockRttMs { get; private set; }
 
-        public static PluginView From(DriverState s, long serverNowMs)
+        /// <param name="branding">The driver's choice to show the league's name and colour; off, the League properties
+        /// stay empty and overlays look like PaceLaps' own.</param>
+        public static PluginView From(DriverState s, long serverNowMs, bool branding = true)
         {
+            var league = branding ? s.League : null;
             var v = new PluginView
             {
                 Status = StatusName(s.Status),
@@ -173,9 +176,9 @@ namespace PaceLaps.Plugin.Core
                 Problem = s.Problem ?? "",
                 Car = s.Device.Car ?? "",
                 Session = s.SessionName ?? "",
-                LeagueName = s.League?.Name ?? "",
-                LeagueColour = s.League?.Accent ?? "",
-                LeagueTextColour = s.League?.Accent == null ? "" : s.League.AccentText ?? "",
+                LeagueName = league?.Name ?? "",
+                LeagueColour = league?.Accent ?? "",
+                LeagueTextColour = league?.Accent == null ? "" : league.AccentText ?? "",
                 Phase = s.Phase ?? "",
                 Procedure = s.Procedure ?? "",
                 ProcedureRunning = s.Procedure != null,

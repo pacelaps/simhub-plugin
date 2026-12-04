@@ -15,6 +15,9 @@ namespace PaceLaps.Plugin
         /// <summary>0 to 100.</summary>
         public int Volume { get; set; } = 70;
 
+        /// <summary>Show the league's name and colour (the League properties); off, overlays look like PaceLaps' own.</summary>
+        public bool LeagueBranding { get; set; } = true;
+
         private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("PaceLaps.SimHub overlay URL");
 
         public string? OverlayUrl()
