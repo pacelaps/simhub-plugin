@@ -28,7 +28,7 @@ if (Invoke-Git tag --list $tag) { throw "$tag exists already: raise the version 
 
 $releases = @(ConvertFrom-Changelog -Text (Get-Content (Join-Path $root 'CHANGELOG.md') -Raw -Encoding UTF8))
 if (-not ($releases | Where-Object { $_.version -eq $version })) {
-    throw "CHANGELOG.md has no entry '## $version – <date>'."
+    throw "CHANGELOG.md has no entry '## $version - <date>'."
 }
 
 & (Join-Path $PSScriptRoot 'package.ps1')
