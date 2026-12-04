@@ -32,7 +32,8 @@ Exit: one beta driver uses it in a league race, and the VR question is answered.
 - [x] Distinct tone per state (one per kind of call: flag, safety car, penalty, wave around, info, system; as the
       web views play them)
 - [x] Install guide for drivers (2026-11-26, `docs/install.md`) and a release ZIP (`scripts/package.ps1`); where
-      drivers download it waits for the first release
+      drivers download it: 0.1.0 released 2026-12-04 (GitHub prerelease, downloads.pacelaps.com/simhub/latest.zip;
+      the website doesn't link it yet)
 
 ## Always
 - [ ] Keep a compatibility list of the SimHub versions the plugin was tested on (README; so far 9.13.3).
