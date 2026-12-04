@@ -38,6 +38,11 @@ Exit: one beta driver uses it in a league race, and the VR question is answered.
 - [ ] Keep a compatibility list of the SimHub versions the plugin was tested on (README; so far 9.13.3).
 
 ## Findings and decisions
+- 2026-12-04: a **League branding** switch on the plugin's page (on by default; off, the `League` properties stay
+  empty). The Card overlay shows the league's name and accent in its header, else PaceLaps' mark and RACE CONTROL;
+  Solid and Strip stay in the call's colour. Checked in SimHub against test.pacelaps.com: name and colour show, the
+  switch turns them off. An overlay changed in a release must be imported again in Dash Studio (SimHub keeps its own
+  copy).
 - 2026-11-12: code namespaces are `PaceLaps.Plugin` and `PaceLaps.Plugin.Core` (the DLLs keep their names): inside a
   `PaceLaps.SimHub` namespace, the XAML compiler's references to SimHub's own types (`SimHub.Plugins.Styles`) resolve
   to ours and fail.
