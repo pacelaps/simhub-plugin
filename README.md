@@ -27,7 +27,8 @@ dotnet test tests/PaceLaps.SimHub.Core.Tests
 ```
 
 builds the core library (`src/PaceLaps.SimHub.Core`, netstandard2.0 so SimHub's .NET Framework 4.8 loads it) and runs
-its tests (`tests/PaceLaps.SimHub.Core.Tests`).
+its tests (`tests/PaceLaps.SimHub.Core.Tests`). CI (`.github/workflows/ci.yml`) runs them and builds the overlays on
+every push; it can't build the plugin itself (below).
 
 The plugin itself (`src/PaceLaps.SimHub`, .NET Framework 4.8) needs SimHub installed: it compiles against SimHub's
 DLLs (`SIMHUB_INSTALL_PATH`, else `C:\Program Files (x86)\SimHub\`). To build it and copy it into SimHub (close

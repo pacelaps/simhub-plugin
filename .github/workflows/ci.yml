@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Tests only: the token can read, nothing more (pull requests come from anyone in a public repository).
+permissions:
+  contents: read
+
+# The plugin DLL itself is not built here: it compiles against SimHub's own assemblies, which are not redistributed.
+# The core (connection, timing, properties) and the overlay generator need no SimHub.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        run: dotnet test tests/PaceLaps.SimHub.Core.Tests --configuration Release
+
+      - name: Overlays
+        run: dotnet run --project tools/PaceLaps.Overlays --configuration Release
