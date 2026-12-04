@@ -5,7 +5,7 @@ release's heading is `## <version> – <yyyy-mm-dd>`; `scripts/upload-downloads.
 `simhub/changelog.json` for the website's download page, so keep the format. Changes not released yet go under
 `## Unreleased`; give it the version and date when releasing.
 
-## Unreleased
+## 0.1.0 – 2026-12-04
 
 - Race control's calls in SimHub, at the same moment as on your driver page, with a tone for each kind of call.
 - Three overlays for Dash Studio: Card, Solid and Strip.
