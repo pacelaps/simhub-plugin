@@ -2,7 +2,8 @@
 # the licence.
 #   powershell -File scripts/package.ps1
 # Needs SimHub installed (the plugin compiles against its DLLs) and the .NET SDK. Writes
-# artifacts/PaceLaps-SimHub-<version>.zip (the version is in Directory.Build.props) and prints its SHA-256.
+# artifacts/PaceLaps-SimHub-<version>.zip (the version is in Directory.Build.props) and its checksum file
+# (<sha256>  <file name>, as the agent's).
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -54,5 +55,6 @@ try {
     $archive.Dispose()
 }
 $hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
+[IO.File]::WriteAllText("$zip.sha256", "$hash  $name.zip`n", (New-Object Text.UTF8Encoding $false))
 Write-Host "Wrote $zip"
 Write-Host "SHA-256 $hash"

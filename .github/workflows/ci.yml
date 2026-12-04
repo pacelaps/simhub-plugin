@@ -25,3 +25,7 @@ jobs:
 
       - name: Overlays
         run: dotnet run --project tools/PaceLaps.Overlays --configuration Release
+
+      - name: Downloads scripts
+        shell: pwsh
+        run: ./scripts/downloads-lib.tests.ps1

@@ -65,8 +65,23 @@ powershell -File scripts/package.ps1
 ```
 
 runs the tests, builds the plugin and the overlays, and writes `artifacts/PaceLaps-SimHub-<version>.zip` (the two DLLs,
-`Overlays/`, `INSTALL.md` from `docs/install.md`, `properties.md`, the licence) with its SHA-256. The version is in
-`Directory.Build.props`.
+`Overlays/`, `INSTALL.md` from `docs/install.md`, `properties.md`, the licence) and its `.sha256` file. The version is
+in `Directory.Build.props`.
+
+### Release
+
+1. Give `## Unreleased` in `CHANGELOG.md` the version from `Directory.Build.props` and the date
+   (`## 0.1.0 – 2026-12-04`), commit and push `main`.
+2. `powershell -File scripts/release.ps1` (on a PC with SimHub and the GitHub CLI) checks `main` and the changelog,
+   builds the ZIP, tags `v<version>` and creates the GitHub release with the ZIP and its checksum (a prerelease below
+   1.0).
+3. The release starts `.github/workflows/downloads.yml`, which publishes it on downloads.pacelaps.com:
+   `simhub/<version>/`, `simhub/latest.zip`, `simhub/latest.json` and `simhub/changelog.json` for the website's
+   download page (`scripts/upload-downloads.ps1`; `-DryRun` to try it locally). It needs the repository secrets
+   `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT` and `R2_BUCKET`. Run it by hand with a tag to repeat a
+   failed upload.
+
+Then raise the version in `Directory.Build.props` for the next release.
 
 The message formats are in `contracts/`, a copy of the web service's. `scripts/sync-contracts.ps1` refreshes it from a
 web service checkout next to this one; a test fails while the copy is out of date.
