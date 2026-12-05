@@ -3,10 +3,14 @@
 A SimHub plugin that brings PaceLaps race control calls into SimHub: on your overlay and dashboards, on your wheel's
 and button box's LEDs, and as sounds. It only shows what race control sends to your car and holds no race logic.
 
+Download it and read how to set it up on pacelaps.com: [the SimHub plugin guide](https://pacelaps.com/docs/race-control/simhub)
+and [Downloads](https://pacelaps.com/download). It works with [PaceLaps Race Control](https://pacelaps.com/race-control),
+race control for iRacing leagues.
+
 ## Status
 
-Proof of concept. Built: the core library (connection, clock sync, show-at timing, reconnect and resync) with tests,
-and the SimHub plugin (properties, events, tones, the settings page). The overlay and the LED profile come next.
+Released (see `CHANGELOG.md`): the plugin with its properties, events, tones and settings page, and three Dash Studio
+overlays (Card, Solid, Strip). An LED profile and a layer for existing dashboards come next.
 What the plugin offers in SimHub: `docs/properties.md`.
 Installing it as a driver: `docs/install.md`.
 
