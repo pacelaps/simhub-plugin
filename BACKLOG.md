@@ -25,6 +25,7 @@ Exit: one beta driver uses it in a league race, and the VR question is answered.
 - [ ] Phone and tablet dashboards: do plugin properties reach them (low priority)
 
 ## Step 7: full plugin
+- [ ] Test my screen (web service, 2026-12-05): join the screen's own channel `screen.{id}` from the state snapshot's `channels.screen`, show `screen.test` like a one-off info call with its tone at `showAt`, and report `screen_test_shown` (`POST /api/v1/device/screen-test`, the overlay token's view). Sync the contracts first.
 - [ ] All properties from the spec (safety car phase, pit status, sorting target, last personal message, audit view):
       all but the audit view are in (`Procedure.*`, `Race.OnPitRoad`, `Sorting.*`, `Personal.Text`); the audit view
       stays on the driver page until a driver asks for it in the sim. League name and accent (`League.*`) since
