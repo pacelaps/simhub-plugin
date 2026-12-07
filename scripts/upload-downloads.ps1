@@ -42,6 +42,7 @@ $prefix = 'simhub'
 $name = "PaceLaps-SimHub-$Version.zip"
 $zip = Join-Path $Artifacts $name
 $sum = "$zip.sha256"
+$sig = "$zip.minisig"
 foreach ($file in @($zip, $sum)) {
     if (-not (Test-Path $file)) {
         throw "$file not found: run scripts/package.ps1 first"
@@ -49,10 +50,12 @@ foreach ($file in @($zip, $sum)) {
 }
 
 # The checksum file says "<sha256>  <file name>"; check it against the zip before anything goes out.
+Assert-Checksum -File $zip -Sum $sum
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-$listed = ((Get-Content $sum -Raw).Trim() -split '\s+')[0].ToLowerInvariant()
-if ($listed -ne $hash) {
-    throw "$sum says $listed, the zip is $hash"
+# A release goes out only with its minisign signature (scripts/release.ps1 signs it on this PC); -DryRun goes without.
+$signed = Test-Path $sig
+if (-not $signed -and -not $DryRun) {
+    throw "$sig not found: scripts/release.ps1 signs the release"
 }
 
 $isLatest = -not $Version.Contains('-')
@@ -68,6 +71,7 @@ $latest = [ordered]@{
     url        = "$PublicBase/$key"
     sha256     = $hash
     size       = (Get-Item $zip).Length
+    signature  = "$PublicBase/$key.minisig"
 }
 $json = Join-Path $Artifacts 'latest.json'
 [IO.File]::WriteAllText($json, ($latest | ConvertTo-Json), (New-Object Text.UTF8Encoding $false))
@@ -90,10 +94,14 @@ $uploads = @(
     @{ File = $zip; Key = $key; Type = 'application/zip'; Cache = $forever },
     @{ File = $sum; Key = "$key.sha256"; Type = 'text/plain; charset=utf-8'; Cache = $forever }
 )
+if ($signed) {
+    $uploads += @{ File = $sig; Key = "$key.minisig"; Type = 'text/plain; charset=utf-8'; Cache = $forever }
+}
 if ($isLatest) {
     $uploads += @(
         @{ File = $zip; Key = "$prefix/latest.zip"; Type = 'application/zip'; Cache = $short; Disposition = "attachment; filename=`"$name`"" },
         @{ File = $sum; Key = "$prefix/latest.zip.sha256"; Type = 'text/plain; charset=utf-8'; Cache = $short },
+        @{ File = $sig; Key = "$prefix/latest.zip.minisig"; Type = 'text/plain; charset=utf-8'; Cache = $short },
         @{ File = $json; Key = "$prefix/latest.json"; Type = 'application/json'; Cache = $short }
     )
 }

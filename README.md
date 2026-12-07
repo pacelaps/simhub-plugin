@@ -77,8 +77,9 @@ in `Directory.Build.props`.
 1. Give `## Unreleased` in `CHANGELOG.md` the version from `Directory.Build.props` and the date
    (`## 0.1.0 – 2026-12-04`), commit and push `main`.
 2. `powershell -File scripts/release.ps1` (on a PC with SimHub and the GitHub CLI) checks `main` and the changelog,
-   builds the ZIP, tags `v<version>` and creates the GitHub release with the ZIP and its checksum (a prerelease below
-   1.0).
+   builds the ZIP, signs it with minisign (it asks for the key's password; the key stays on this PC, `minisign.pub`
+   is in this repository and on pacelaps.com/download), tags `v<version>` and creates the GitHub release with the ZIP,
+   its checksum and its signature (a prerelease below 1.0). The upload refuses a release without its signature.
 3. The release starts `.github/workflows/downloads.yml`, which publishes it on downloads.pacelaps.com:
    `simhub/<version>/`, `simhub/latest.zip`, `simhub/latest.json` and `simhub/changelog.json` for the website's
    download page (`scripts/upload-downloads.ps1`; `-DryRun` to try it locally). It needs the repository secrets
