@@ -52,10 +52,10 @@ foreach ($file in @($zip, $sum)) {
 # The checksum file says "<sha256>  <file name>"; check it against the zip before anything goes out.
 Assert-Checksum -File $zip -Sum $sum
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-# A release goes out only with its minisign signature (scripts/release.ps1 signs it on this PC); -DryRun goes without.
+# A release goes out only with its minisign signature (scripts/sign-release.ps1, in downloads.yml); -DryRun goes without.
 $signed = Test-Path $sig
 if (-not $signed -and -not $DryRun) {
-    throw "$sig not found: scripts/release.ps1 signs the release"
+    throw "$sig not found: sign the release first (scripts/sign-release.ps1)"
 }
 
 $isLatest = -not $Version.Contains('-')
